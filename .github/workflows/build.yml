@@ -51,11 +51,14 @@ jobs:
       - name: Build debug APK
         run: ./gradlew :androidApp:assembleDebug --no-daemon --stacktrace
 
+      - name: Locate APK
+        run: find androidApp/build/outputs -name "*.apk" -printf "%p %s bytes\n"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: nuta-music-apk
-          path: androidApp/build/outputs/apk/debug/*.apk
+          path: androidApp/build/outputs/apk/**/*.apk
           if-no-files-found: error
 
   windows:
@@ -89,9 +92,15 @@ jobs:
       - name: Build MSI
         run: ./gradlew :desktopApp:packageMsi --no-daemon --stacktrace
 
+      - name: Locate installer
+        shell: bash
+        run: find desktopApp/build/compose -name "*.msi" -o -name "*.exe" | head -20
+
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
           name: nuta-music-windows-installer
-          path: desktopApp/build/compose/binaries/main/msi/*.msi
+          path: |
+            desktopApp/build/compose/**/*.msi
+            desktopApp/build/compose/**/*.exe
           if-no-files-found: warn
