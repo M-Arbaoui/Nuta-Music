@@ -11,6 +11,8 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.system.ErrnoException
 import android.system.OsConstants
@@ -147,9 +149,18 @@ class SongDownloadManager(
         return audioCacheManager.clearDownloads()
     }
 
+    private fun isMeteredConnection(): Boolean {
+        val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+        val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
+        return !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+    }
+
+    private fun blocksDownloadOnCurrentConnection(): Boolean = Settings.shared.downloadWifiOnly && isMeteredConnection()
+
     suspend fun download(song: SongItem): Boolean =
         withContext(Dispatchers.IO) {
             if (song.id.isBlank() || audioCacheManager.isDownloaded(song.id, readSpanProbe = true)) return@withContext false
+            if (blocksDownloadOnCurrentConnection()) return@withContext false
             val added = enqueue(listOf(song))
             persistence.flush()
             if (added == 0) return@withContext false
@@ -161,6 +172,7 @@ class SongDownloadManager(
         playlistId: String? = null,
     ): Int =
         withContext(Dispatchers.IO) {
+            if (blocksDownloadOnCurrentConnection()) return@withContext 0
             val downloadedIds = audioCacheManager.downloadedIds(songs.map { it.id })
             val validSongs =
                 songs
@@ -177,6 +189,7 @@ class SongDownloadManager(
         songs: List<SongItem>,
         playlistId: String,
     ): Int {
+        if (blocksDownloadOnCurrentConnection()) return 0
         val subscription = DownloadedPlaylists.subscription(playlistId) ?: return 0
         return enqueueMissingTracked(songs, subscription, synchronized(queueLock) { cancellationRevision })
     }

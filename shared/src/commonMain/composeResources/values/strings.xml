@@ -6097,4 +6097,7 @@
     <string name="settings_lastfm_activity_desc">Shares what you are playing with your Last.fm friends</string>
     <string name="settings_lastfm_friends_title">Show friends' activity</string>
     <string name="settings_lastfm_friends_desc">Shows what your Last.fm friends are listening to</string>
+    <string name="settings_download_restrictions_title">Download restrictions</string>
+    <string name="settings_download_wifi_only_title">Download over Wi-Fi only</string>
+    <string name="settings_download_wifi_only_desc">Holds new downloads until you are back on Wi-Fi</string>
 </resources>

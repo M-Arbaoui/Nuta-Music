@@ -192,6 +192,7 @@ fun StorageSettingsScreen(
     var audioCacheLocation by remember { mutableStateOf(Settings.shared.audioCacheLocation) }
     var downloadLocation by remember { mutableStateOf(Settings.shared.downloadLocation) }
     var musicVideoQuality by remember { mutableStateOf(Settings.shared.musicVideoQuality) }
+    var downloadWifiOnly by remember { mutableStateOf(Settings.shared.downloadWifiOnly) }
 
     var deviceCapacity by remember { mutableLongStateOf(0L) }
     var songCacheSize by remember { mutableLongStateOf(0L) }
@@ -671,6 +672,25 @@ fun StorageSettingsScreen(
                     isLast = true,
                     onClick = { clearAnimatedCoverCacheDialog = true },
                     onClickLabel = stringResource(Res.string.clear_animated_artwork_cache),
+                )
+            }
+
+            SettingsSubScreenGroup(
+                title = stringResource(Res.string.settings_download_restrictions_title),
+            ) {
+                SettingsSubScreenItemRow(
+                    item =
+                        switchSettingsItem(
+                            title = stringResource(Res.string.settings_download_wifi_only_title),
+                            description = stringResource(Res.string.settings_download_wifi_only_desc),
+                            checked = downloadWifiOnly,
+                            onCheckedChange = {
+                                Settings.shared.downloadWifiOnly = it
+                                downloadWifiOnly = it
+                            },
+                        ),
+                    isFirst = true,
+                    isLast = true,
                 )
             }
 
