@@ -190,8 +190,9 @@ internal fun SettingsUiRegistryBuilder.registerPrivacySettings(host: SharedSetti
                 placeholder = "8080",
                 enabled = settings.proxyEnabled,
                 textError = { value ->
-                    val port = value.trim().toIntOrNull()
-                    if (port != null && port in 1..65535) null else proxyPortInvalid
+                    val trimmed = value.trim()
+                    val port = trimmed.toIntOrNull()
+                    if (trimmed.isEmpty() || (port != null && port in 1..65535)) null else proxyPortInvalid
                 },
             ) { settings.proxyPort = it.trim() }
         }
