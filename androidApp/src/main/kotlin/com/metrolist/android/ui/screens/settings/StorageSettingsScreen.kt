@@ -97,6 +97,9 @@ import com.metrolist.shared.generated.resources.music_video_quality_resolution
 import com.metrolist.shared.generated.resources.ok
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.settings_download_folder_summary
+import com.metrolist.shared.generated.resources.settings_download_restrictions_title
+import com.metrolist.shared.generated.resources.settings_download_wifi_only_desc
+import com.metrolist.shared.generated.resources.settings_download_wifi_only_title
 import com.metrolist.shared.generated.resources.song_cache
 import com.metrolist.shared.generated.resources.song_cache_directory
 import com.metrolist.shared.generated.resources.song_cache_location
