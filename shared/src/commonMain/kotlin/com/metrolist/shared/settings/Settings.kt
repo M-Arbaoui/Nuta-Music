@@ -919,6 +919,9 @@ class Settings(
 
     var remoteApiEnabled by preference(RemoteApiEnabledKey, false)
     var remoteApiMcpEnabled by preference(RemoteApiMcpEnabledKey, false)
+    var proxyEnabled by preference(false)
+    var proxyHost by preference("")
+    var proxyPort by preference("")
     var remoteApiAllowNetwork by preference(RemoteApiAllowNetworkKey, false)
     var remoteApiPort by preference(RemoteApiPortKey, DEFAULT_REMOTE_API_PORT)
     var remoteApiClients by preference(RemoteApiClientsKey, "")

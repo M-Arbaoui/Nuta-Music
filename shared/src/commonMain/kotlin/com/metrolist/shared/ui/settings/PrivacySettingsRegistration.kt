@@ -166,6 +166,35 @@ internal fun SettingsUiRegistryBuilder.registerPrivacySettings(host: SharedSetti
                 action(item.id, item.title, item.description, enabled = item.enabled, onClick = item.onClick)
             }
         }
+        val proxyPortInvalid = stringResource(Res.string.proxy_port_invalid)
+        group("network", stringResource(Res.string.proxy_network)) {
+            switch(
+                id = "proxyEnabled",
+                title = stringResource(Res.string.proxy_title),
+                description = stringResource(Res.string.proxy_description),
+                checked = settings.proxyEnabled,
+            ) { settings.proxyEnabled = it }
+            text(
+                id = "proxyHost",
+                title = stringResource(Res.string.proxy_host),
+                description = stringResource(Res.string.proxy_host_desc),
+                value = settings.proxyHost,
+                placeholder = "192.168.1.10",
+                enabled = settings.proxyEnabled,
+            ) { settings.proxyHost = it.trim() }
+            text(
+                id = "proxyPort",
+                title = stringResource(Res.string.proxy_port),
+                description = stringResource(Res.string.proxy_port_desc),
+                value = settings.proxyPort,
+                placeholder = "8080",
+                enabled = settings.proxyEnabled,
+                textError = { value ->
+                    val port = value.trim().toIntOrNull()
+                    if (port != null && port in 1..65535) null else proxyPortInvalid
+                },
+            ) { settings.proxyPort = it.trim() }
+        }
         group("blocklists", stringResource(Res.string.privacy_blocklists)) {
             if (SettingsPageId.BLOCKED_SONGS in host.availablePages) {
                 navigation(

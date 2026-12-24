@@ -1,5 +1,6 @@
 package com.metrolist.shared.network
 
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.youtube.playback.ExtractionHttpCooldown
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -18,6 +19,8 @@ import okhttp3.ConnectionPool
 import okhttp3.EventListener
 import okhttp3.OkHttpClient
 import java.io.IOException
+import java.net.InetSocketAddress
+import java.net.Proxy
 import java.io.InterruptedIOException
 import java.net.SocketTimeoutException
 import java.util.concurrent.TimeUnit
@@ -38,6 +41,7 @@ val sharedOkHttpClient: OkHttpClient by lazy {
                 sslSocketFactory(context.socketFactory, trustManager)
             }
         }.proxyAuthenticator(systemProxyAuthenticator())
+        .apply { configuredProxy()?.let { proxy(it) } }
         .eventListenerFactory {
             object : EventListener() {
                 override fun callFailed(
@@ -55,6 +59,17 @@ val sharedOkHttpClient: OkHttpClient by lazy {
             }
         }.build()
 }
+
+/** User-configured HTTP proxy, or null when off, incomplete or invalid. Never throws: a bad value must not break networking. */
+internal fun configuredProxy(): Proxy? =
+    runCatching {
+        val settings = Settings.shared
+        if (!settings.proxyEnabled) return null
+        val host = settings.proxyHost.trim()
+        val port = settings.proxyPort.trim().toIntOrNull() ?: return null
+        if (host.isEmpty() || port !in 1..65535) return null
+        Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved(host, port))
+    }.getOrNull()
 
 internal fun shouldLogHttpCallFailure(
     callWasCanceled: Boolean,

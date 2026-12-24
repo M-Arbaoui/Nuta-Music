@@ -6100,4 +6100,12 @@
     <string name="settings_download_restrictions_title">Download restrictions</string>
     <string name="settings_download_wifi_only_title">Download over Wi-Fi only</string>
     <string name="settings_download_wifi_only_desc">Holds new downloads until you are back on Wi-Fi</string>
+    <string name="proxy_network">Network</string>
+    <string name="proxy_title">Proxy</string>
+    <string name="proxy_description">Route all app traffic through an HTTP proxy. Restart the app to apply.</string>
+    <string name="proxy_host">Proxy host</string>
+    <string name="proxy_host_desc">Server address, for example 192.168.1.10</string>
+    <string name="proxy_port">Proxy port</string>
+    <string name="proxy_port_desc">Port between 1 and 65535</string>
+    <string name="proxy_port_invalid">Enter a port between 1 and 65535</string>
 </resources>
