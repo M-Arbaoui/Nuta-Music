@@ -599,6 +599,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
         if (host.platform != SettingsPlatform.DESKTOP) {
             group("misc", stringResource(Res.string.appearance_misc)) {
                 switch(
+                    id = "animatedGradient",
+                    title = stringResource(Res.string.settings_animated_gradient_title),
+                    description = stringResource(Res.string.settings_animated_gradient_desc),
+                    checked = settings.animatedGradient,
+                ) { settings.animatedGradient = it }
+                switch(
                     id = "haptics",
                     title = stringResource(Res.string.appearance_enable_haptic_feedback),
                     description = stringResource(Res.string.appearance_enable_haptic_feedback_description),

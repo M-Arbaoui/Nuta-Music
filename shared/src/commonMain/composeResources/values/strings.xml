@@ -6089,4 +6089,12 @@
     <string name="remote_api_revoke">Revoke</string>
     <!-- Translators: %1$s is the name of a client. -->
     <string name="remote_api_revoke_message">%1$s is disconnected and can no longer connect. This cannot be undone.</string>
+    <string name="settings_animated_gradient_title">Animated gradient</string>
+    <string name="settings_animated_gradient_desc">Lets the player background drift instead of sitting still</string>
+    <string name="settings_queue_repeat_all_load_more_title">Load more while repeating</string>
+    <string name="settings_queue_repeat_all_load_more_desc">Keeps adding songs when the queue is set to repeat all</string>
+    <string name="settings_lastfm_activity_title">Show my listening activity</string>
+    <string name="settings_lastfm_activity_desc">Shares what you are playing with your Last.fm friends</string>
+    <string name="settings_lastfm_friends_title">Show friends' activity</string>
+    <string name="settings_lastfm_friends_desc">Shows what your Last.fm friends are listening to</string>
 </resources>

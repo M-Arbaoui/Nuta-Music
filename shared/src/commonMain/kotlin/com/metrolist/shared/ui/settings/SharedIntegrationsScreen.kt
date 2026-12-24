@@ -734,6 +734,22 @@ private fun buildIntegrationsRegistry(
                 checked = scrobbleProvider.scrobbleNowPlaying,
                 enabled = selectedScrobbleReady,
             ) { scrobbleProvider.scrobbleNowPlaying = it }
+            if (scrobbleProvider == ScrobbleProvider.LAST_FM) {
+                switch(
+                    id = "lastFmActivityEnabled",
+                    title = stringResource(Res.string.settings_lastfm_activity_title),
+                    description = stringResource(Res.string.settings_lastfm_activity_desc),
+                    checked = settings.lastFmActivityEnabled,
+                    enabled = selectedScrobbleReady,
+                ) { settings.lastFmActivityEnabled = it }
+                switch(
+                    id = "lastFmShowFriends",
+                    title = stringResource(Res.string.settings_lastfm_friends_title),
+                    description = stringResource(Res.string.settings_lastfm_friends_desc),
+                    checked = settings.lastFmShowFriends,
+                    enabled = selectedScrobbleReady,
+                ) { settings.lastFmShowFriends = it }
+            }
         }
         group("scrobbleTiming", stringResource(Res.string.advanced), enabled = scrobbleTimingEnabled) {
             slider(

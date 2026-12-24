@@ -306,6 +306,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 checked = settings.useLegacyShuffle,
             ) { settings.useLegacyShuffle = it }
             switch(
+                id = "disableLoadMoreWhenRepeatAll",
+                title = stringResource(Res.string.settings_queue_repeat_all_load_more_title),
+                description = stringResource(Res.string.settings_queue_repeat_all_load_more_desc),
+                checked = settings.disableLoadMoreWhenRepeatAll,
+            ) { settings.disableLoadMoreWhenRepeatAll = it }
+            switch(
                 id = "persistentQueue",
                 title = stringResource(Res.string.persistent_queue),
                 description = stringResource(Res.string.persistent_queue_desc),
