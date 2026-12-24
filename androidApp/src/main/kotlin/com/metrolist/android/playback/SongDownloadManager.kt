@@ -31,7 +31,6 @@ import com.metrolist.shared.playback.findPlaybackHttpStatusCode
 import com.metrolist.shared.playback.playbackAudioQuality
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
-import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.storage.DownloadedPlaylists
 import com.metrolist.shared.storage.PlaylistDownloadBatch
 import com.metrolist.shared.storage.PlaylistSubscription
@@ -46,7 +45,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
@@ -194,14 +192,6 @@ class SongDownloadManager(
         if (blocksDownloadOnCurrentConnection()) return 0
         val subscription = DownloadedPlaylists.subscription(playlistId) ?: return 0
         return enqueueMissingTracked(songs, subscription, synchronized(queueLock) { cancellationRevision })
-    }
-
-    fun observeLikedSongs(scope: CoroutineScope) {
-        scope.launch {
-            SongLikeState.newLikes.collect { song ->
-                if (Settings.shared.downloadLikedSongs && !song.isLocal) download(song)
-            }
-        }
     }
 
     fun observeTrackedPlaylists(scope: CoroutineScope) {
