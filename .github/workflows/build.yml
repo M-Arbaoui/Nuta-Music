@@ -49,7 +49,11 @@ jobs:
           restore-keys: gradle-${{ runner.os }}-
 
       - name: Build debug APK
-        run: ./gradlew :androidApp:assembleDebug --no-daemon --stacktrace
+        run: ./gradlew :androidApp:assembleStandardDebug --no-daemon --stacktrace
+
+      - name: Build release APK
+        continue-on-error: true
+        run: ./gradlew :androidApp:assembleStandardRelease --no-daemon --stacktrace
 
       - name: Locate APK
         run: find androidApp/build/outputs -name "*.apk" -printf "%p %s bytes\n"

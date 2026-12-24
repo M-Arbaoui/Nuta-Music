@@ -297,7 +297,7 @@ android {
         applicationId = "com.mohammed.nuta.music"
         minSdk = 24
         targetSdk = 37
-        versionCode = 157
+        versionCode = 158
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -342,6 +342,10 @@ android {
         releaseConfig.storePassword = storePassword
         releaseConfig.keyAlias = keyAliasName
         releaseConfig.keyPassword = keyPasswordVal
+        // Sign with every scheme Android has shipped since 7.0 so no installer rejects the APK outright.
+        releaseConfig.enableV1Signing = true
+        releaseConfig.enableV2Signing = true
+        releaseConfig.enableV3Signing = true
     }
 
     buildTypes {
@@ -367,6 +371,8 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             manifestPlaceholders["appLabel"] = "@string/app_name_debug"
+            // One stable signing identity across builds, so a new build installs over the last one.
+            if (hasReleaseSigning) signingConfig = signingConfigs["release"]
         }
     }
 
