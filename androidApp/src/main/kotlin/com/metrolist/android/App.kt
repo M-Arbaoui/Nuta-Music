@@ -44,6 +44,7 @@ import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.DownloadService
 import com.metrolist.android.playback.MusicService
 import com.metrolist.android.playback.PlayerConnection
+import com.metrolist.android.playback.PlaylistSyncWorker
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.playback.SoundProof
 import com.metrolist.android.playlistimport.AndroidPlaylistImportNotifier
@@ -537,6 +538,7 @@ class App :
         SongMetadataState.bind(get<MusicDatabase>(), get<CoroutineScope>())
         PendingPlaylistAdds.bind(get<MusicDatabase>(), get<CoroutineScope>())
         get<SongDownloadManager>().observeTrackedPlaylists(get<CoroutineScope>())
+        PlaylistSyncWorker.schedule(this)
         get<CoroutineScope>().launch {
             PlaybackNetworkStateStore.state
                 .map { it.connected }
