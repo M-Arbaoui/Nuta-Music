@@ -537,6 +537,7 @@ class App :
         SongMetadataState.bind(get<MusicDatabase>(), get<CoroutineScope>())
         PendingPlaylistAdds.bind(get<MusicDatabase>(), get<CoroutineScope>())
         get<SongDownloadManager>().observeTrackedPlaylists(get<CoroutineScope>())
+        get<SongDownloadManager>().observeLikedSongs(get<CoroutineScope>())
         get<CoroutineScope>().launch {
             PlaybackNetworkStateStore.state
                 .map { it.connected }

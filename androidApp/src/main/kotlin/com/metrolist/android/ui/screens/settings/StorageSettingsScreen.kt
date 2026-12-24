@@ -100,6 +100,8 @@ import com.metrolist.shared.generated.resources.settings_download_folder_summary
 import com.metrolist.shared.generated.resources.settings_download_restrictions_title
 import com.metrolist.shared.generated.resources.settings_download_wifi_only_desc
 import com.metrolist.shared.generated.resources.settings_download_wifi_only_title
+import com.metrolist.shared.generated.resources.settings_download_liked_songs_title
+import com.metrolist.shared.generated.resources.settings_download_liked_songs_desc
 import com.metrolist.shared.generated.resources.song_cache
 import com.metrolist.shared.generated.resources.song_cache_directory
 import com.metrolist.shared.generated.resources.song_cache_location
@@ -196,6 +198,7 @@ fun StorageSettingsScreen(
     var downloadLocation by remember { mutableStateOf(Settings.shared.downloadLocation) }
     var musicVideoQuality by remember { mutableStateOf(Settings.shared.musicVideoQuality) }
     var downloadWifiOnly by remember { mutableStateOf(Settings.shared.downloadWifiOnly) }
+    var downloadLikedSongs by remember { mutableStateOf(Settings.shared.downloadLikedSongs) }
 
     var deviceCapacity by remember { mutableLongStateOf(0L) }
     var songCacheSize by remember { mutableLongStateOf(0L) }
@@ -693,6 +696,20 @@ fun StorageSettingsScreen(
                             },
                         ),
                     isFirst = true,
+                    isLast = false,
+                )
+                SettingsSubScreenItemRow(
+                    item =
+                        switchSettingsItem(
+                            title = stringResource(Res.string.settings_download_liked_songs_title),
+                            description = stringResource(Res.string.settings_download_liked_songs_desc),
+                            checked = downloadLikedSongs,
+                            onCheckedChange = {
+                                Settings.shared.downloadLikedSongs = it
+                                downloadLikedSongs = it
+                            },
+                        ),
+                    isFirst = false,
                     isLast = true,
                 )
             }
